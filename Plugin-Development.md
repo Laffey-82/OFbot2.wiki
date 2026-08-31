@@ -106,7 +106,7 @@ py plugin-repo/tools/build_packages.py
   `"permission_roles": {"my_plugin.admin": ["admin", "superadmin"]}` 后，该权限只授予
   指定角色；未声明的权限仍默认授予 `user`（向后兼容）。管理员命令无需在 handler 里自查角色。
 - **指令冲突解决**：多个插件声明同名/同别名命令时不再加载失败。先加载者保留原名，
-  后加载者冲突主命令自动注册为 `<插件名>.<命令>`（如 `/ofbot.分账`），冲突别名丢弃；
+  后加载者冲突主命令自动注册为 `<插件名>.<命令>`（如 `/order_ledger.分账`），冲突别名丢弃；
   `system` 插件命令保留。manifest 可用 `conflicts: {"命令": "rename"|"skip"}` 覆盖。
   开发期用 `plugin conflicts` 查看全量策略，`plugin check` 预览本插件解决结果。
 - **配置驱动任务**：任务参数支持 `${插件配置点分路径}` 模板，如
