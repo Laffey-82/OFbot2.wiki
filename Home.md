@@ -26,6 +26,8 @@
 - **自动化流程引擎**：消息/定时/Webhook/记录变更触发，动作可组合（发消息、执行命令、调 AI、写记录、导出）。
 - **插件市场**：内置官方插件 25+ 个，支持 URL / 本地双数据源，Web 或 CLI 一键安装。
 - **可观测与安全**：结构化日志、Prometheus 指标、审计日志、登录锁定与 CSRF、命令冷却与三级限流、异常脱敏、插件安装静态审计与可选子进程沙箱。
+- **复杂插件开发**：权限角色映射（`permission_roles`）、命令冲突自动命名空间解决（`plugin conflicts`）、配置模板化定时任务、`config_schema` 强校验、records 过滤、`rest` 参数、handler `ctx` 注入、文本转图与群文件上传。
+- **插件测试工具**：`FakeBotHarness` 假 Chronocat + 真实机器人子进程端到端夹具（`plugin e2e`）。
 
 ## 快速上手
 

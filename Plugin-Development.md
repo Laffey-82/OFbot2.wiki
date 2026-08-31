@@ -100,6 +100,31 @@ py plugin-repo/tools/build_packages.py
 
 3. 提交源码与构建产物（`packages/*.zip`、`registry.json`）并发 PR；CI 会复跑校验。
 
+## 8. v1.4 新增能力速览
+
+- **权限角色映射**：manifest 声明
+  `"permission_roles": {"my_plugin.admin": ["admin", "superadmin"]}` 后，该权限只授予
+  指定角色；未声明的权限仍默认授予 `user`（向后兼容）。管理员命令无需在 handler 里自查角色。
+- **指令冲突解决**：多个插件声明同名/同别名命令时不再加载失败。先加载者保留原名，
+  后加载者冲突主命令自动注册为 `<插件名>.<命令>`（如 `/ofbot.分账`），冲突别名丢弃；
+  `system` 插件命令保留。manifest 可用 `conflicts: {"命令": "rename"|"skip"}` 覆盖。
+  开发期用 `plugin conflicts` 查看全量策略，`plugin check` 预览本插件解决结果。
+- **配置驱动任务**：任务参数支持 `${插件配置点分路径}` 模板，如
+  `"cron": "${tasks.daily_commission.cron}"`；Web 保存配置后自动重载并重注册任务。
+  运行时任务用 `ctx.register_managed_task(...)` 注册后进入 Web「定时任务」页（可启停）。
+- **records 过滤**：`ctx.records.list(record_type, filters={"status": "done",
+  "amount": {"gte": 10}}, sort_by="amount")`；过滤器支持等值 / `gte` / `lte` / `gt` /
+  `lt` / `contains` / `in`。
+- **rest 参数**：命令参数 `{"name": "content", "type": "rest"}` 会把剩余全部参数合并为
+  一个字符串，适合多词自由文本。
+- **ctx 注入**：命令/任务/监听 handler 若声明 `ctx` 参数，框架自动注入 `PluginContext`，
+  不再需要模块级全局变量。
+- **文本转图与群文件上传**：`ctx.text_image(text)` 生成 PNG；
+  `await ctx.bot.upload_group_file(group_id, file_path, name)`（OneBot 适配器实现）。
+- **插件 e2e**：`app.testing.FakeBotHarness` 启动假 Chronocat + 真实机器人子进程，
+  插件可放 `e2e/*.py` 脚本并用 `plugin e2e <name>` 一键运行。
+- **命令级参数长度**：命令声明 `max_arg_length` 可覆盖全局 `security.max_arg_length`。
+
 ## 完整参考
 
 - [Plugin-Manifest](Plugin-Manifest) — `plugin.json` 全字段参考
