@@ -63,6 +63,23 @@ start_bot.bat
 
 仓库内完整文档（更细粒度）见 [docs/ 目录](https://github.com/Laffey-82/OFbot2/tree/main/docs)。
 
+## 版本线
+
+当前版本：**v1.6.0**（Latest Release）。
+
+| 版本 | 主题 |
+| --- | --- |
+| v1.6.0 | 发版自动化与插件市场审计（当前） |
+| v1.5.0 | 发布闭环与质量修复 |
+| v1.4.0 | 复杂插件开发体验（OFbot 重写问题修复） |
+| v1.3.x | 插件子进程沙箱、审计加固、文档专业化 |
+| v1.2.0 | 插件审计加固 + Web E2E |
+| v1.1.0 | 自研事件总线替换 bubus |
+| v1.0.x | 首个正式发布及审查修复（1.0.0 → 1.0.8） |
+
+详见 [Releases](https://github.com/Laffey-82/OFbot2/releases) 与
+[CHANGELOG](https://github.com/Laffey-82/OFbot2/blob/main/docs/CHANGELOG.md)。
+
 ## License
 
 本项目基于 MIT 开源，详见 [LICENSE](https://github.com/Laffey-82/OFbot2/blob/main/LICENSE)。
