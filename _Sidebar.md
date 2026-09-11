@@ -12,6 +12,7 @@
 - [Security](Security)
 - [Glossary](Glossary)
 - [Contributing](Contributing)
+- [Release-Process](Release-Process)
 
 ---
 

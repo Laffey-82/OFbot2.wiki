@@ -59,6 +59,7 @@ start_bot.bat
 | [Security](Security) | 安全说明、漏洞报告与部署清单 |
 | [Glossary](Glossary) | 术语表 |
 | [Contributing](Contributing) | 贡献指南、提交规范、插件投稿 |
+| [Release-Process](Release-Process) | 发版闭环、版本一致性门禁与市场同步 |
 
 仓库内完整文档（更细粒度）见 [docs/ 目录](https://github.com/Laffey-82/OFbot2/tree/main/docs)。
 
